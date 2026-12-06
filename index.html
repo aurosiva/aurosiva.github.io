@@ -85,6 +85,48 @@
   .other li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .other li span:last-child { font-family: var(--mono); font-size: 13px; color: var(--muted); text-align: right; }
 
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .repo {
+    display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 18px 20px; color: var(--text); transition: border-color .15s;
+  }
+  a.repo:hover { border-color: var(--accent); text-decoration: none; }
+  .repo h3 { font-family: var(--mono); font-size: 14px; margin: 0 0 8px; word-break: break-word; }
+  .repo p { color: var(--muted); font-size: 14px; margin: 0 0 12px; flex: 1; }
+  .repo .foot { font-family: var(--mono); font-size: 12px; color: var(--muted); display: flex; gap: 12px; align-items: center; }
+  .badge { font-family: var(--mono); font-size: 11px; border-radius: 999px; padding: 1px 8px; border: 1px solid; }
+  .badge.pub { color: var(--accent); border-color: rgba(94,234,212,.35); }
+  .badge.priv { color: #fbbf24; border-color: rgba(251,191,36,.35); }
+  .repo button.req {
+    align-self: flex-start; font: 13px var(--mono); color: var(--text); background: none; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px;
+  }
+  .repo button.req:hover { border-color: #fbbf24; color: #fbbf24; }
+  .note { color: var(--muted); font-size: 14px; margin: -12px 0 24px; }
+
+  dialog {
+    width: min(460px, calc(100% - 32px)); background: var(--panel); color: var(--text);
+    border: 1px solid var(--line); border-radius: 14px; padding: 26px;
+  }
+  dialog::backdrop { background: rgba(0,0,0,.6); }
+  dialog h3 { margin: 0 0 4px; font-size: 18px; }
+  dialog .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+  dialog label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 4px; }
+  dialog input, dialog textarea {
+    width: 100%; font: 15px var(--sans); color: var(--text); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px;
+  }
+  dialog input:focus, dialog textarea:focus { outline: none; border-color: var(--accent); }
+  dialog .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+  dialog button {
+    font: 14px var(--mono); border-radius: 8px; padding: 8px 14px; cursor: pointer;
+    border: 1px solid var(--line); background: none; color: var(--text);
+  }
+  dialog button.primary { background: var(--accent); color: #062b26; border-color: var(--accent); font-weight: 600; }
+  dialog button:disabled { opacity: .6; cursor: wait; }
+  #req-status { font-size: 14px; margin-top: 14px; min-height: 1em; }
+  .hp { position: absolute; left: -9999px; }
+
   footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 
   @media (max-width: 640px) {
@@ -105,6 +147,7 @@
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li class="hide-sm"><a href="#repos">Repos</a></li>
       <li class="hide-sm"><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -191,6 +234,7 @@
           <li>Pipeline from the CSI camera through Picamera2 and LiteRT running YOLO11n, ending in annotated, recorded video.</li>
           <li>Profiled 120 seconds of continuous inference: <span class="stat">82%</span> average CPU at a steady 2.4 GHz, a <span class="stat">69.7 °C</span> peak, no throttling, and the GPU idle. The workload is CPU-bound.</li>
         </ul>
+        <a class="more" href="https://github.com/aurosiva/Raspberrypi_AI">View on GitHub →</a>
         <div class="tags"><span class="tag">LiteRT</span><span class="tag">YOLO11n</span><span class="tag">OpenCV</span><span class="tag">Profiling</span></div>
       </article>
 
@@ -201,9 +245,99 @@
           <li>Ported PREEMPT_RT onto Linux 6.12.25-rt for the Pi 5 and integrated it into a Yocto build.</li>
           <li>Measured interrupt latency below <span class="stat">100 µs</span> and scheduling latency below <span class="stat">50 µs</span>. Published an open-source guide.</li>
         </ul>
+        <a class="more" href="https://github.com/aurosiva/RT_linux-_RPI5">View on GitHub →</a>
         <div class="tags"><span class="tag">PREEMPT_RT</span><span class="tag">Yocto</span><span class="tag">Kernel</span></div>
       </article>
 
+    </div>
+  </section>
+
+  <section id="repos">
+    <h2>Open-source repos</h2>
+    <div class="grid">
+      <a class="repo" href="https://github.com/aurosiva/AHAL_android_automotive_RPI5">
+        <h3>AHAL_android_automotive_RPI5</h3><p>Audio HAL for Android Automotive on Raspberry Pi 5 with the WM8960 codec, plus Bluetooth A2DP sink setup. Architecture and debugging docs.</p>
+        <div class="foot"><span class="badge pub">public</span><span>AAOS · Audio HAL</span><span>★ 7</span></div>
+      </a>
+      <a class="repo" href="https://github.com/aurosiva/NCM_Littlestory_-qcs6490_NPU">
+        <h3>NCM_Littlestory_-qcs6490_NPU</h3><p>A ~20M-parameter Next-Concept Modeling language model, trained from scratch on TinyStories and deployed to the Hexagon NPU. It writes a 128-token story in 12 steps instead of 128.</p>
+        <div class="foot"><span class="badge pub">public</span><span>QAIRT · Hexagon NPU</span></div>
+      </a>
+      <a class="repo" href="https://github.com/aurosiva/Raspberrypi_AI">
+        <h3>Raspberrypi_AI</h3><p>Edge AI on Raspberry Pi 5: building, converting, quantizing, deploying and profiling models on the device.</p>
+        <div class="foot"><span class="badge pub">public</span><span>Edge AI · LiteRT</span><span>★ 3</span></div>
+      </a>
+      <a class="repo" href="https://github.com/aurosiva/Edge_ai_project_RADXA_Q6A">
+        <h3>Edge_ai_project_RADXA_Q6A</h3><p>Edge AI projects for the Radxa Dragon Q6A (QCS6490): vision, NLP and multimodal models with QNN, ONNX Runtime and TFLite.</p>
+        <div class="foot"><span class="badge pub">public</span><span>QNN · ONNX</span><span>★ 1</span></div>
+      </a>
+      <a class="repo" href="https://github.com/aurosiva/RT_linux-_RPI5">
+        <h3>RT_linux-_RPI5</h3><p>PREEMPT_RT kernel port (6.12.25-rt) for Raspberry Pi 5 through Yocto, with a full guide and verification.</p>
+        <div class="foot"><span class="badge pub">public</span><span>Yocto · BitBake</span><span>★ 2</span></div>
+      </a>
+      <a class="repo" href="https://github.com/aurosiva/android_bsp_rpi5">
+        <h3>android_bsp_rpi5</h3><p>Android BSP work for Raspberry Pi 5.</p>
+        <div class="foot"><span class="badge pub">public</span><span>Shell · BSP</span></div>
+      </a>
+      <a class="repo" href="https://github.com/aurosiva/microcontroller_programming_stm32f407vgt6">
+        <h3>microcontroller_programming_stm32f407vgt6</h3><p>STM32F407 examples in C++: GPIO, timers, UART, SPI, I2C, ADC, DMA, CAN, USB and FreeRTOS.</p>
+        <div class="foot"><span class="badge pub">public</span><span>STM32 · FreeRTOS</span></div>
+      </a>
+      <a class="repo" href="https://github.com/aurosiva/ibm-deep-learning-engineering">
+        <h3>ibm-deep-learning-engineering</h3><p>Deep learning work with Keras, TensorFlow and PyTorch: CNNs, Transformers, GANs, RL and a capstone project.</p>
+        <div class="foot"><span class="badge pub">public</span><span>Jupyter · PyTorch</span></div>
+      </a>
+      <a class="repo" href="https://github.com/aurosiva/kernel_development">
+        <h3>kernel_development</h3><p>Linux kernel development experiments.</p>
+        <div class="foot"><span class="badge pub">public</span><span>C · Kernel</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="private">
+    <h2>Private projects</h2>
+    <p class="note">The code for these projects is private. To see a project, send a request and I'll get back to you.</p>
+    <div class="grid">
+      <div class="repo">
+        <h3>GENAI_HAL_HAILIO_h10</h3><p>Hailo-10H GenAI vendor HAL for AOSP Automotive. IGenAi/default lists the models and opens one session (LLM, VLM or Whisper), exposing only tokens to apps. Uses a libhailort HRPC client.</p>
+        <div class="foot" style="margin-bottom:12px"><span class="badge priv">private</span><span>C++ · AIDL HAL</span></div>
+        <button class="req" type="button" data-project="GENAI_HAL_HAILIO_h10">Request access →</button>
+      </div>
+      <div class="repo">
+        <h3>NNAPI_CNN</h3><p>NNAPI driver service (android.hardware.neuralnetworks-service-hailo) that runs TFLite CNN models on the Hailo-10H by converting them to HEF.</p>
+        <div class="foot" style="margin-bottom:12px"><span class="badge priv">private</span><span>C++ · NNAPI</span></div>
+        <button class="req" type="button" data-project="NNAPI_CNN">Request access →</button>
+      </div>
+      <div class="repo">
+        <h3>QCOM_AI_NPU_DSP</h3><p>Model deployment on the Qualcomm Hexagon NPU/DSP (QCS6490): conversion, INT8 quantization and on-device inference.</p>
+        <div class="foot" style="margin-bottom:12px"><span class="badge priv">private</span><span>Qualcomm · HTP</span></div>
+        <button class="req" type="button" data-project="QCOM_AI_NPU_DSP">Request access →</button>
+      </div>
+      <div class="repo">
+        <h3>Raspberrypi5_AI_android</h3><p>Edge AI on Raspberry Pi 5 running Android: deploying, optimizing and benchmarking models on the device.</p>
+        <div class="foot" style="margin-bottom:12px"><span class="badge priv">private</span><span>C · Android</span></div>
+        <button class="req" type="button" data-project="Raspberrypi5_AI_android">Request access →</button>
+      </div>
+      <div class="repo">
+        <h3>Android_automotive_VHAL</h3><p>Custom Vehicle HAL for Android Automotive that maps CAN signals to vehicle properties.</p>
+        <div class="foot" style="margin-bottom:12px"><span class="badge priv">private</span><span>C++ · VHAL</span></div>
+        <button class="req" type="button" data-project="Android_automotive_VHAL">Request access →</button>
+      </div>
+      <div class="repo">
+        <h3>camera_hal</h3><p>Android Camera HAL.</p>
+        <div class="foot" style="margin-bottom:12px"><span class="badge priv">private</span><span>C++ · Camera HAL</span></div>
+        <button class="req" type="button" data-project="camera_hal">Request access →</button>
+      </div>
+      <div class="repo">
+        <h3>Android_auto_rpi5</h3><p>Android Auto head unit on Raspberry Pi 5.</p>
+        <div class="foot" style="margin-bottom:12px"><span class="badge priv">private</span><span>Android Auto · Yocto</span></div>
+        <button class="req" type="button" data-project="Android_auto_rpi5">Request access →</button>
+      </div>
+      <div class="repo">
+        <h3>APPEND_VLSI</h3><p>VLSI automation software.</p>
+        <div class="foot" style="margin-bottom:12px"><span class="badge priv">private</span><span>Automation</span></div>
+        <button class="req" type="button" data-project="APPEND_VLSI">Request access →</button>
+      </div>
     </div>
   </section>
 
@@ -248,6 +382,73 @@
 <footer>
   <div class="wrap">© 2026 Sivaraman Ramamoorthy</div>
 </footer>
+
+<dialog id="req-dialog">
+  <form id="req-form">
+    <h3>Request access</h3>
+    <div class="sub">Project: <strong id="req-project-label"></strong></div>
+    <input type="hidden" name="project" id="req-project">
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+    <label for="req-name">Your name</label>
+    <input id="req-name" name="name" required>
+    <label for="req-email">Your email</label>
+    <input id="req-email" name="email" type="email" required>
+    <label for="req-msg">Company / reason (optional)</label>
+    <textarea id="req-msg" name="message" rows="3"></textarea>
+    <div id="req-status" role="status"></div>
+    <div class="actions">
+      <button type="button" id="req-cancel">Cancel</button>
+      <button type="submit" class="primary" id="req-send">Send request</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  const OWNER_EMAIL = 'aurosivaraman@gmail.com';
+  const dlg = document.getElementById('req-dialog');
+  const form = document.getElementById('req-form');
+  const statusEl = document.getElementById('req-status');
+  const sendBtn = document.getElementById('req-send');
+
+  document.querySelectorAll('button.req').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const name = btn.dataset.project;
+      document.getElementById('req-project').value = name;
+      document.getElementById('req-project-label').textContent = name;
+      statusEl.textContent = '';
+      sendBtn.disabled = false; sendBtn.textContent = 'Send request';
+      dlg.showModal();
+    });
+  });
+  document.getElementById('req-cancel').addEventListener('click', () => dlg.close());
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    if (data._honey) return;
+    data._subject = 'Portfolio: access request for ' + data.project;
+    data._template = 'table';
+    sendBtn.disabled = true; sendBtn.textContent = 'Sending...';
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/' + OWNER_EMAIL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || 'failed');
+      statusEl.style.color = 'var(--accent)';
+      statusEl.textContent = "Thanks! I've received your request and will reply by email.";
+      sendBtn.textContent = 'Sent';
+      form.reset();
+    } catch (err) {
+      const body = encodeURIComponent(`Hi Sivaraman,\n\nI'd like access to ${data.project}.\n\nName: ${data.name}\nEmail: ${data.email}\n${data.message || ''}`);
+      statusEl.style.color = '#fbbf24';
+      statusEl.innerHTML = `Couldn't send automatically. <a href="mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(data._subject)}&body=${body}">Email me instead</a>.`;
+      sendBtn.disabled = false; sendBtn.textContent = 'Send request';
+    }
+  });
+</script>
 
 </body>
 </html>
