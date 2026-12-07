@@ -106,6 +106,25 @@
   .repo button.req:hover { border-color: #fbbf24; color: #fbbf24; }
   .note { color: var(--muted); font-size: 14px; margin: -12px 0 24px; }
 
+  .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .video {
+    display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; overflow: hidden; color: var(--text); transition: border-color .15s;
+  }
+  a.video:hover { border-color: var(--accent); text-decoration: none; }
+  .video .thumb { position: relative; aspect-ratio: 16/9; background: #000; }
+  .video .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .9; }
+  .video .play {
+    position: absolute; inset: 0; margin: auto; width: 54px; height: 54px; border-radius: 50%;
+    background: rgba(11,13,16,.75); border: 1px solid rgba(255,255,255,.25);
+    display: grid; place-items: center; color: #fff; font-size: 20px; padding-left: 4px;
+  }
+  a.video:hover .play { background: var(--accent); color: #062b26; }
+  .video .body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+  .video h3 { font-size: 16px; margin: 0 0 8px; line-height: 1.35; }
+  .video p { color: var(--muted); font-size: 14px; margin: 0 0 12px; flex: 1; }
+  .video .foot { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
   dialog {
     width: min(460px, calc(100% - 32px)); background: var(--panel); color: var(--text);
     border: 1px solid var(--line); border-radius: 14px; padding: 26px;
@@ -149,6 +168,7 @@
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li class="hide-sm"><a href="#videos">Videos</a></li>
       <li class="hide-sm"><a href="#repos">Repos</a></li>
       <li class="hide-sm"><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -168,6 +188,7 @@
       <a class="btn" href="https://github.com/aurosiva">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/sivaraman-ramamoorthy-116015186/">LinkedIn</a>
       <a class="btn" href="https://medium.com/@aurosivaraman">Medium</a>
+      <a class="btn" href="https://www.youtube.com/@sivaramanramamoorthy8493">YouTube</a>
       <a class="btn" href="mailto:aurosivaraman@gmail.com">Email</a>
       <a class="btn" href="tel:+919159229591">Call</a>
     </div>
@@ -194,6 +215,7 @@
           <li>Custom CAN-backed instrument cluster, WM8960 audio HAL, cabin camera, and an NNAPI CNN HAL that shares the same accelerator.</li>
         </ul>
         <a class="more" href="https://medium.com/@aurosivaraman/we-put-a-cabin-llm-on-android-automotive-on-a-raspberry-pi-5-ec6e91ebda38">Read the write-up →</a>
+        &nbsp;·&nbsp; <a class="more" href="https://www.youtube.com/watch?v=HuYl1YFchFc" target="_blank" rel="noopener">Watch demo ▶</a>
         <div class="tags"><span class="tag">AAOS</span><span class="tag">VHAL</span><span class="tag">AIDL</span><span class="tag">SocketCAN</span><span class="tag">On-device LLM</span><span class="tag">Whisper</span></div>
       </article>
 
@@ -253,6 +275,33 @@
       </article>
 
     </div>
+  </section>
+
+  <section id="videos">
+    <h2>Project videos</h2>
+    <div class="videos">
+      <a class="video" href="https://www.youtube.com/watch?v=HuYl1YFchFc" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://i.ytimg.com/vi/HuYl1YFchFc/mqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+        <div class="body"><h3>Cabin LLM on Android Automotive</h3><p>AOSP 17 Automotive on Raspberry Pi 5 with a Hailo-10H. The cluster shows live gauges from CAN. Press Talk and Whisper plus an LLM on the NPU turn your words into commands, such as switching on the headlights or AC. A vehicle policy in CarService checks every command before VHAL sends it out on CAN.</p><div class="foot">Sep 2026 · AAOS · Hailo-10H · Whisper</div></div>
+      </a>
+      <a class="video" href="https://www.youtube.com/watch?v=9rGqN2wz5Fw" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://i.ytimg.com/vi/9rGqN2wz5Fw/mqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+        <div class="body"><h3>Vehicle HAL on AOSP 17 Automotive</h3><p>How the cluster gets vehicle data on aosp_rpi5_car: apps go only through IVehicle and use the official VehiclePropertyIds, carried over classic CAN 2.0A at 500 kbit/s through SocketCAN. Covers the SELinux setup for can0 and the parked-only gate for body-control writes.</p><div class="foot">Sep 2026 · VHAL · SocketCAN · SELinux</div></div>
+      </a>
+      <a class="video" href="https://www.youtube.com/watch?v=LrWmDuADLAQ" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://i.ytimg.com/vi/LrWmDuADLAQ/mqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+        <div class="body"><h3>Wireless Android Auto on Raspberry Pi 5</h3><p>A DIY car head unit: wireless Android Auto on a Raspberry Pi 5 with a touch display, Bluetooth pairing, Wi-Fi, and WM8960 I2S audio for playback and voice, on a fast-booting Linux setup.</p><div class="foot">Jul 2026 · Android Auto · Embedded Linux</div></div>
+      </a>
+      <a class="video" href="https://www.youtube.com/watch?v=JnI5j744DVI" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://i.ytimg.com/vi/JnI5j744DVI/mqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+        <div class="body"><h3>Custom Audio HAL for Android Automotive</h3><p>TinyALSA Audio HAL in MMAP mode for Android Automotive on Raspberry Pi 5 with the WM8960 codec: mixer setup at boot, 8–48 kHz sample rates, audio policy, and a Bluetooth A2DP sink with about 85–100 ms media latency.</p><div class="foot">Nov 2025 · Audio HAL · TinyALSA · A2DP</div></div>
+      </a>
+      <a class="video" href="https://www.youtube.com/watch?v=BBTakRhLC5Y" target="_blank" rel="noopener">
+        <div class="thumb"><img src="https://i.ytimg.com/vi/BBTakRhLC5Y/mqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div>
+        <div class="body"><h3>VHAL: STM32 to Raspberry Pi 5 over UART</h3><p>Vehicle signals generated on an STM32 travel over UART to a Raspberry Pi 5, where a custom Vehicle HAL exposes them to Android Automotive.</p><div class="foot">Nov 2025 · VHAL · STM32 · UART</div></div>
+      </a>
+    </div>
+    <p class="muted" style="margin-top:20px;font-size:14px">More on my <a href="https://www.youtube.com/@sivaramanramamoorthy8493" target="_blank" rel="noopener">YouTube channel →</a></p>
   </section>
 
   <section id="repos">
