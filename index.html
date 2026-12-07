@@ -148,6 +148,13 @@
   #req-status { font-size: 14px; margin-top: 14px; min-height: 1em; }
   .hp { position: absolute; left: -9999px; }
 
+  .disclaimer {
+    background: var(--panel); border: 1px solid var(--line); border-left: 3px solid #fbbf24;
+    border-radius: 10px; padding: 18px 22px; font-size: 15px; color: var(--muted);
+  }
+  .disclaimer strong { color: var(--text); }
+  .disclaimer p:last-child { margin-bottom: 0; }
+
   footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 
   @media (max-width: 640px) {
@@ -418,6 +425,15 @@
     </div>
   </section>
 
+  <section id="disclaimer">
+    <h2>Disclaimer</h2>
+    <div class="disclaimer">
+      <p><strong>My personal projects</strong> are the videos, the public repos, the private projects, and the Raspberry Pi, Radxa, Hailo and STM32 builds. I built all of them for <strong>learning and education</strong>, on my own time, and paid for all the hardware and components myself.</p>
+      <p>They are <strong>not for sale</strong> and are not commercial products. I share them only to show what I've learned.</p>
+      <p>The client projects, such as the two-wheeler cluster and the OEM Vehicle HAL, are work I did for employers. I describe them only in general terms, and this page includes none of their code or confidential details.</p>
+    </div>
+  </section>
+
   <section id="contact">
     <h2>Contact</h2>
     <p>I'm open to roles in embedded Android, automotive platforms and edge AI. The fastest way to reach me is email, phone or <a href="https://www.linkedin.com/in/sivaraman-ramamoorthy-116015186/">LinkedIn</a>.</p>
@@ -433,7 +449,7 @@
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Sivaraman Ramamoorthy</div>
+  <div class="wrap">© 2026 Sivaraman Ramamoorthy · Personal projects are for learning only, self-funded and not for sale. <a href="#disclaimer">Disclaimer</a></div>
 </footer>
 
 <dialog id="req-dialog">
