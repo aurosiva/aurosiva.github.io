@@ -227,6 +227,18 @@
       </article>
 
       <article class="card">
+        <h3>IMX708 camera bring-up on BeagleY-AI with Android 16</h3>
+        <div class="meta">TI AM67A (J722S) · Android 16 Automotive · Raspberry Pi Camera Module 3</div>
+        <ul>
+          <li>Ported the IMX708 driver to TI's CSI-2 receiver on kernel 6.12, with a CSI0 device tree overlay, the DW9807 focus motor and GKI vendor modules.</li>
+          <li>libcamera simple pipeline with the software ISP behind the Android camera HAL: RGB output converted to NV12 for preview and encoded to JPEG, image-processing plugin in the camera APEX, SELinux enforcing.</li>
+          <li>Tuning from Raspberry Pi colour matrices, plus a raw-to-DNG converter for the Raspberry Pi Camera Tuning Tool; traced a random camera crash to a double free in the HAL's fence handling.</li>
+        </ul>
+        <a class="more" href="https://github.com/aurosiva/Beagley-ai-cameraHAL">View on GitHub →</a>
+        <div class="tags"><span class="tag">Camera HAL</span><span class="tag">libcamera</span><span class="tag">V4L2</span><span class="tag">Kernel driver</span><span class="tag">Device tree</span><span class="tag">SELinux</span></div>
+      </article>
+
+      <article class="card">
         <h3>INT8 ResNet-50 on the Qualcomm Hexagon NPU</h3>
         <div class="meta">Radxa Dragon Q6A · QCS6490 · Hexagon HTP</div>
         <ul>
@@ -314,6 +326,10 @@
   <section id="repos">
     <h2>Open-source repos</h2>
     <div class="grid">
+      <a class="repo" href="https://github.com/aurosiva/Beagley-ai-cameraHAL">
+        <h3>Beagley-ai-cameraHAL</h3><p>Raspberry Pi Camera Module 3 (IMX708) on BeagleY-AI with TI Android 16: kernel, libcamera and HAL patch series, software ISP tuning file, capture and DNG tools, and before/after sample images.</p>
+        <div class="foot"><span class="badge pub">public</span><span>Camera HAL · libcamera</span></div>
+      </a>
       <a class="repo" href="https://github.com/aurosiva/AHAL_android_automotive_RPI5">
         <h3>AHAL_android_automotive_RPI5</h3><p>Audio HAL for Android Automotive on Raspberry Pi 5 with the WM8960 codec, plus Bluetooth A2DP sink setup. Architecture and debugging docs.</p>
         <div class="foot"><span class="badge pub">public</span><span>AAOS · Audio HAL</span><span>★ 7</span></div>
@@ -420,7 +436,7 @@
       <div><h3>Embedded Linux</h3><p>Yocto, kernel drivers, device tree, U-Boot, PREEMPT_RT, BSP bring-up</p></div>
       <div><h3>Edge AI</h3><p>QNN/QAIRT, AIMET, ONNX, PyTorch, LiteRT/TFLite, NNAPI, HailoRT</p></div>
       <div><h3>Automotive I/O</h3><p>CAN/SocketCAN, UART, SPI, I2C, Ethernet, A2B</p></div>
-      <div><h3>Multimedia</h3><p>ALSA/TinyALSA, PipeWire, GStreamer, Wayland/Weston, Camera2</p></div>
+      <div><h3>Multimedia</h3><p>ALSA/TinyALSA, PipeWire, GStreamer, Wayland/Weston, Camera2, V4L2, libcamera</p></div>
       <div><h3>Languages</h3><p>C, C++, Python, Shell</p></div>
     </div>
   </section>
