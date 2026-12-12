@@ -145,7 +145,8 @@
   }
   dialog button.primary { background: var(--accent); color: #062b26; border-color: var(--accent); font-weight: 600; }
   dialog button:disabled { opacity: .6; cursor: wait; }
-  #req-status { font-size: 14px; margin-top: 14px; min-height: 1em; }
+  #req-status, #cv-status { font-size: 14px; margin-top: 14px; min-height: 1em; }
+  dialog .note { color: var(--muted); font-size: 12px; margin: 14px 0 0; }
   .hp { position: absolute; left: -9999px; }
 
   .disclaimer {
@@ -191,7 +192,7 @@
     <h1>Sivaraman Ramamoorthy</h1>
     <p class="tagline">I build Android Automotive platforms from the kernel up, and I run AI models on the hardware inside the car.</p>
     <div class="links">
-      <a class="btn primary" href="Sivaraman_Ramamoorthy_Resume.pdf" download>Resume ↓</a>
+      <a class="btn primary" href="Sivaraman_Ramamoorthy_Resume.pdf" data-resume download>Resume ↓</a>
       <a class="btn" href="https://github.com/aurosiva">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/sivaraman-ramamoorthy-116015186/">LinkedIn</a>
       <a class="btn" href="https://medium.com/@aurosivaraman">Medium</a>
@@ -453,7 +454,7 @@
     <h2>Contact</h2>
     <p>I'm open to roles in embedded Android, automotive platforms and edge AI. The fastest way to reach me is email, phone or <a href="https://www.linkedin.com/in/sivaraman-ramamoorthy-116015186/">LinkedIn</a>.</p>
     <ul class="other">
-      <li><span>Resume</span><span><a href="Sivaraman_Ramamoorthy_Resume.pdf" download>Download PDF ↓</a></span></li>
+      <li><span>Resume</span><span><a href="Sivaraman_Ramamoorthy_Resume.pdf" data-resume download>Download PDF ↓</a></span></li>
       <li><span>Email</span><span><a href="mailto:aurosivaraman@gmail.com">aurosivaraman@gmail.com</a></span></li>
       <li><span>Phone</span><span><a href="tel:+919159229591">+91 91592 29591</a></span></li>
       <li><span>GitHub</span><span><a href="https://github.com/aurosiva">github.com/aurosiva</a></span></li>
@@ -483,6 +484,28 @@
     <div class="actions">
       <button type="button" id="req-cancel">Cancel</button>
       <button type="submit" class="primary" id="req-send">Send request</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="cv-dialog">
+  <form id="cv-form">
+    <h3>Download resume</h3>
+    <div class="sub">Optional: let me know who you are so I can follow up.</div>
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+    <label for="cv-name">Your name</label>
+    <input id="cv-name" name="name" autocomplete="name" required>
+    <label for="cv-email">Your email</label>
+    <input id="cv-email" name="email" type="email" autocomplete="email" required>
+    <label for="cv-company">Company (optional)</label>
+    <input id="cv-company" name="company" autocomplete="organization">
+    <label for="cv-linkedin">LinkedIn profile URL (optional)</label>
+    <input id="cv-linkedin" name="linkedin" inputmode="url" placeholder="linkedin.com/in/your-name">
+    <p class="note">These details are emailed to me through FormSubmit and used only to contact you. They are not shown on this site.</p>
+    <div id="cv-status" role="status"></div>
+    <div class="actions">
+      <button type="button" id="cv-skip">Skip and download</button>
+      <button type="submit" class="primary" id="cv-send">Send and download</button>
     </div>
   </form>
 </dialog>
@@ -530,6 +553,56 @@
       statusEl.style.color = '#fbbf24';
       statusEl.innerHTML = `Couldn't send automatically. <a href="mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(data._subject)}&body=${body}">Email me instead</a>.`;
       sendBtn.disabled = false; sendBtn.textContent = 'Send request';
+    }
+  });
+
+  // Resume: optional details, then download. Without JavaScript the links download directly.
+  const cvDlg = document.getElementById('cv-dialog');
+  const cvForm = document.getElementById('cv-form');
+  const cvStatus = document.getElementById('cv-status');
+  const cvSend = document.getElementById('cv-send');
+  const downloadResume = () => {
+    const a = document.createElement('a');
+    a.href = 'Sivaraman_Ramamoorthy_Resume.pdf';
+    a.download = '';
+    document.body.append(a); a.click(); a.remove();
+  };
+
+  document.querySelectorAll('a[data-resume]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      cvStatus.textContent = '';
+      cvSend.disabled = false; cvSend.textContent = 'Send and download';
+      cvDlg.showModal();
+    });
+  });
+  document.getElementById('cv-skip').addEventListener('click', () => { cvDlg.close(); downloadResume(); });
+
+  cvForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(cvForm));
+    downloadResume();
+    if (data._honey) return;
+    delete data._honey;
+    data._subject = 'Portfolio: resume downloaded by ' + data.name;
+    data._template = 'table';
+    cvSend.disabled = true; cvSend.textContent = 'Sending...';
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/' + OWNER_EMAIL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || 'failed');
+      cvStatus.style.color = 'var(--accent)';
+      cvStatus.textContent = 'Thanks! Your download has started.';
+      cvSend.textContent = 'Sent';
+      cvForm.reset();
+    } catch (err) {
+      cvStatus.style.color = '#fbbf24';
+      cvStatus.textContent = "Your download has started, but your details couldn't be sent.";
+      cvSend.disabled = false; cvSend.textContent = 'Try again';
     }
   });
 </script>
