@@ -465,7 +465,7 @@
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Sivaraman Ramamoorthy · Personal projects are for learning only, self-funded and not for sale. <a href="#disclaimer">Disclaimer</a></div>
+  <div class="wrap">© 2026 Sivaraman Ramamoorthy · Personal projects are for learning only, self-funded and not for sale. <a href="#disclaimer">Disclaimer</a><br>Visits and resume downloads are counted with <a href="https://www.goatcounter.com/">GoatCounter</a>, without cookies.</div>
 </footer>
 
 <dialog id="req-dialog">
@@ -556,12 +556,26 @@
     }
   });
 
+  // Visit counts (GoatCounter). A link such as /?ref=some-label shows that label as the referrer.
+  const visitRef = (new URLSearchParams(location.search).get('ref') || '').replace(/[^\w.-]/g, '').slice(0, 60);
+  window.goatcounter = {
+    path: (p) => p.split('?')[0],
+    referrer: (r) => visitRef || r
+  };
+
   // Resume: optional details, then download. Without JavaScript the links download directly.
   const cvDlg = document.getElementById('cv-dialog');
   const cvForm = document.getElementById('cv-form');
   const cvStatus = document.getElementById('cv-status');
   const cvSend = document.getElementById('cv-send');
+  let cvDownloaded = false;
   const downloadResume = () => {
+    if (cvDownloaded) return;  // a retry after a failed send must not download or count twice
+    cvDownloaded = true;
+    window.goatcounter?.count?.({
+      path: 'resume-download' + (visitRef ? '-' + visitRef : ''),
+      title: 'Resume download', event: true
+    });
     const a = document.createElement('a');
     a.href = 'Sivaraman_Ramamoorthy_Resume.pdf';
     a.download = '';
@@ -571,7 +585,7 @@
   document.querySelectorAll('a[data-resume]').forEach(link => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
-      cvStatus.textContent = '';
+      cvStatus.textContent = ''; cvDownloaded = false;
       cvSend.disabled = false; cvSend.textContent = 'Send and download';
       cvDlg.showModal();
     });
@@ -606,6 +620,7 @@
     }
   });
 </script>
+<script data-goatcounter="https://sivaraman.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
 </body>
 </html>
